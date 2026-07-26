@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Countdown } from "@/components/love/Countdown";
 import { FlowerRain } from "@/components/love/FlowerRain";
@@ -27,6 +27,15 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [unlocked, setUnlocked] = useState(false);
   const [solved, setSolved] = useState(false);
+  const unlockedContentRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!solved) return;
+    const scrollId = window.setTimeout(() => {
+      unlockedContentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => window.clearTimeout(scrollId);
+  }, [solved]);
 
   function scrollTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -44,19 +53,14 @@ function Index() {
           <Puzzle
             onSolved={() => {
               setSolved(true);
-              requestAnimationFrame(() => {
-                setTimeout(() => {
-                  window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-                }, 600);
-              });
             }}
           />
           {solved && (
-            <>
+            <div ref={unlockedContentRef}>
               <Letter />
               <Playlist />
               <Countdown onBack={scrollTop} />
-            </>
+            </div>
           )}
         </main>
       )}
