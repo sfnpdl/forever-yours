@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { PixelHeart } from "./PixelHeart";
 
@@ -7,10 +7,12 @@ const PASSCODE = "0000";
 export function Lockscreen({ onUnlock }: { onUnlock: () => void }) {
   const [entry, setEntry] = useState("");
   const [wrong, setWrong] = useState(false);
+  const entryRef = useRef("");
 
   function press(digit: string) {
-    if (entry.length >= 4) return;
-    const next = entry + digit;
+    if (entryRef.current.length >= 4) return;
+    const next = entryRef.current + digit;
+    entryRef.current = next;
     setEntry(next);
     if (next.length === 4) {
       if (next === PASSCODE) {
@@ -19,10 +21,16 @@ export function Lockscreen({ onUnlock }: { onUnlock: () => void }) {
         setWrong(true);
         setTimeout(() => {
           setWrong(false);
+          entryRef.current = "";
           setEntry("");
         }, 500);
       }
     }
+  }
+
+  function backspace() {
+    entryRef.current = entryRef.current.slice(0, -1);
+    setEntry(entryRef.current);
   }
 
   return (
@@ -47,7 +55,7 @@ export function Lockscreen({ onUnlock }: { onUnlock: () => void }) {
         ))}
         <span />
         <Key label="0" onClick={() => press("0")} />
-        <Key label="⌫" small onClick={() => setEntry((e) => e.slice(0, -1))} />
+        <Key label="⌫" small onClick={backspace} />
       </div>
     </main>
   );
