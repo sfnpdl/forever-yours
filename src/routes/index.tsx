@@ -1,24 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Countdown } from "@/components/love/Countdown";
+import { FlowerRain } from "@/components/love/FlowerRain";
+import { Letter } from "@/components/love/Letter";
+import { Lockscreen } from "@/components/love/Lockscreen";
+import { Playlist } from "@/components/love/Playlist";
+import { Puzzle } from "@/components/love/Puzzle";
+
+const title = "For My One and Only Love ♡";
+const description =
+  "A private little love letter: a passcode, a picture puzzle, our playlist, and every second I've loved you.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [unlocked, setUnlocked] = useState(false);
+  const [solved, setSolved] = useState(false);
+
+  function scrollTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-screen w-full overflow-x-hidden">
+      {unlocked && <FlowerRain />}
+
+      {!unlocked ? (
+        <Lockscreen onUnlock={() => setUnlocked(true)} />
+      ) : (
+        <main className="relative z-10 animate-fade-up">
+          <h1 className="sr-only">{title}</h1>
+          <Puzzle
+            onSolved={() => {
+              setSolved(true);
+              window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+            }}
+          />
+          {solved && (
+            <>
+              <Letter />
+              <Playlist />
+              <Countdown onBack={scrollTop} />
+            </>
+          )}
+        </main>
+      )}
     </div>
   );
 }
