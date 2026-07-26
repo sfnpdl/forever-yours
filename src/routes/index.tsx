@@ -47,7 +47,7 @@ function Index() {
               requestAnimationFrame(() => {
                 setTimeout(() => {
                   window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-                }, 120);
+                }, 600);
               });
             }}
           />
