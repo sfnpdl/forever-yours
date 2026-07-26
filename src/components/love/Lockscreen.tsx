@@ -9,20 +9,22 @@ export function Lockscreen({ onUnlock }: { onUnlock: () => void }) {
   const [wrong, setWrong] = useState(false);
 
   function press(digit: string) {
-    if (entry.length >= 4) return;
-    const next = entry + digit;
-    setEntry(next);
-    if (next.length === 4) {
-      if (next === PASSCODE) {
-        setTimeout(onUnlock, 320);
-      } else {
-        setWrong(true);
-        setTimeout(() => {
-          setWrong(false);
-          setEntry("");
-        }, 500);
+    setEntry((current) => {
+      if (current.length >= 4) return current;
+      const next = current + digit;
+      if (next.length === 4) {
+        if (next === PASSCODE) {
+          setTimeout(onUnlock, 320);
+        } else {
+          setWrong(true);
+          setTimeout(() => {
+            setWrong(false);
+            setEntry("");
+          }, 500);
+        }
       }
-    }
+      return next;
+    });
   }
 
   return (

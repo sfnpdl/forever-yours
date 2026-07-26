@@ -13,22 +13,20 @@ export function Puzzle({ onSolved }: { onSolved: () => void }) {
 
   function tap(index: number) {
     if (solved) return;
-    if (selected === null) {
-      setSelected(index);
-      return;
-    }
-    if (selected === index) {
-      setSelected(null);
-      return;
-    }
-    const next = [...tiles];
-    [next[selected], next[index]] = [next[index], next[selected]];
-    setTiles(next);
-    setSelected(null);
-    if (next.every((tile, i) => tile === i)) {
-      setSolved(true);
-      setTimeout(onSolved, 700);
-    }
+    setSelected((current) => {
+      if (current === null) return index;
+      if (current === index) return null;
+      setTiles((prev) => {
+        const next = [...prev];
+        [next[current], next[index]] = [next[index], next[current]];
+        if (next.every((tile, i) => tile === i)) {
+          setSolved(true);
+          setTimeout(onSolved, 700);
+        }
+        return next;
+      });
+      return null;
+    });
   }
 
   return (
