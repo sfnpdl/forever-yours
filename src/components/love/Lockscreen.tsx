@@ -55,7 +55,7 @@ export function Lockscreen({ onUnlock }: { onUnlock: () => void }) {
         ))}
         <span />
         <Key label="0" onClick={() => press("0")} />
-        <Key label="⌫" small onClick={() => setEntry((e) => e.slice(0, -1))} />
+        <Key label="⌫" small onClick={backspace} />
       </div>
     </main>
   );
