@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import puzzleImage from "@/assets/puzzle.jpg";
 
@@ -10,23 +10,34 @@ export function Puzzle({ onSolved }: { onSolved: () => void }) {
   const [tiles, setTiles] = useState<number[]>(START);
   const [selected, setSelected] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
+  const tilesRef = useRef<number[]>(START);
+  const selectedRef = useRef<number | null>(null);
+  const solvedRef = useRef(false);
 
   function tap(index: number) {
-    if (solved) return;
-    setSelected((current) => {
-      if (current === null) return index;
-      if (current === index) return null;
-      setTiles((prev) => {
-        const next = [...prev];
-        [next[current], next[index]] = [next[index], next[current]];
-        if (next.every((tile, i) => tile === i)) {
-          setSolved(true);
-          setTimeout(onSolved, 700);
-        }
-        return next;
-      });
-      return null;
-    });
+    if (solvedRef.current) return;
+    const current = selectedRef.current;
+    if (current === null) {
+      selectedRef.current = index;
+      setSelected(index);
+      return;
+    }
+    if (current === index) {
+      selectedRef.current = null;
+      setSelected(null);
+      return;
+    }
+    const next = [...tilesRef.current];
+    [next[current], next[index]] = [next[index], next[current]];
+    tilesRef.current = next;
+    selectedRef.current = null;
+    setTiles(next);
+    setSelected(null);
+    if (next.every((tile, i) => tile === i)) {
+      solvedRef.current = true;
+      setSolved(true);
+      setTimeout(onSolved, 700);
+    }
   }
 
   return (
