@@ -44,7 +44,11 @@ function Index() {
           <Puzzle
             onSolved={() => {
               setSolved(true);
-              window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+              requestAnimationFrame(() => {
+                setTimeout(() => {
+                  window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+                }, 120);
+              });
             }}
           />
           {solved && (
