@@ -33,7 +33,7 @@ function Index() {
   useEffect(() => {
     if (!unlocked) return;
     setBurst(true);
-    const id = window.setTimeout(() => setBurst(false), 9000);
+    const id = window.setTimeout(() => setBurst(false), 4200);
     return () => window.clearTimeout(id);
   }, [unlocked]);
 
