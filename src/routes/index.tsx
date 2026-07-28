@@ -27,7 +27,15 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [unlocked, setUnlocked] = useState(false);
   const [solved, setSolved] = useState(false);
+  const [burst, setBurst] = useState(false);
   const unlockedContentRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!unlocked) return;
+    setBurst(true);
+    const id = window.setTimeout(() => setBurst(false), 9000);
+    return () => window.clearTimeout(id);
+  }, [unlocked]);
 
   useEffect(() => {
     if (!solved) return;
@@ -44,6 +52,7 @@ function Index() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
       {unlocked && <FlowerRain />}
+      {burst && <FlowerRain count={160} burst />}
 
       {!unlocked ? (
         <Lockscreen onUnlock={() => setUnlocked(true)} />
