@@ -63,7 +63,7 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.916 0.024 71);
+  --background: oklch(0.965 0.021 350);
   --foreground: oklch(0.36 0.06 40);
   --card: oklch(0.975 0.012 80);
   --card-foreground: oklch(0.36 0.06 40);
