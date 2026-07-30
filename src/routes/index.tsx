@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import { Countdown } from "@/components/love/Countdown";
+import { FlowerBackdrop } from "@/components/love/FlowerBackdrop";
 import { FlowerBurst } from "@/components/love/FlowerBurst";
 import { FlowerRain } from "@/components/love/FlowerRain";
 import { Letter } from "@/components/love/Letter";
@@ -50,6 +51,7 @@ function Index() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
+      <FlowerBackdrop />
       {unlocked && <FlowerRain />}
       {burst && <FlowerBurst onDone={() => setBurst(false)} />}
 
