@@ -40,7 +40,7 @@ export function FlowerBackdrop() {
           alt=""
           loading="lazy"
           className="absolute select-none"
-          style={bloom.style}
+          style={{ ...bloom.style, transform: `rotate(${(i * 37) % 360}deg)` }}
         />
       ))}
       <div
