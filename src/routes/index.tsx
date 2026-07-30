@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import { Countdown } from "@/components/love/Countdown";
+import { FlowerBurst } from "@/components/love/FlowerBurst";
 import { FlowerRain } from "@/components/love/FlowerRain";
 import { Letter } from "@/components/love/Letter";
 import { Lockscreen } from "@/components/love/Lockscreen";
@@ -33,8 +34,6 @@ function Index() {
   useEffect(() => {
     if (!unlocked) return;
     setBurst(true);
-    const id = window.setTimeout(() => setBurst(false), 4200);
-    return () => window.clearTimeout(id);
   }, [unlocked]);
 
   useEffect(() => {
@@ -52,7 +51,7 @@ function Index() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
       {unlocked && <FlowerRain />}
-      {burst && <FlowerRain count={160} burst />}
+      {burst && <FlowerBurst onDone={() => setBurst(false)} />}
 
       {!unlocked ? (
         <Lockscreen onUnlock={() => setUnlocked(true)} />
