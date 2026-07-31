@@ -1,9 +1,7 @@
-import bgFlower from "@/assets/bg-flower.png.asset.json";
-
-const flower1 = bgFlower.url;
-const flower2 = bgFlower.url;
-const flower3 = bgFlower.url;
-const flower4 = bgFlower.url;
+import flower1 from "@/assets/flower1.png";
+import flower2 from "@/assets/flower2.png";
+import flower3 from "@/assets/flower3.png";
+import flower4 from "@/assets/flower4.png";
 
 type Bloom = {
   src: string;
@@ -40,7 +38,7 @@ export function FlowerBackdrop() {
           alt=""
           loading="lazy"
           className="absolute select-none"
-          style={{ ...bloom.style, transform: `rotate(${(i * 37) % 360}deg)` }}
+          style={bloom.style}
         />
       ))}
       <div
