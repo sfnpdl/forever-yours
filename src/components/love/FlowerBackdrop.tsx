@@ -1,9 +1,9 @@
-import bgFlower from "@/assets/bg-flower.png.asset.json";
+import bgFlower from "@/assets/bg-flower.png";
 
-const flower1 = bgFlower.url;
-const flower2 = bgFlower.url;
-const flower3 = bgFlower.url;
-const flower4 = bgFlower.url;
+const flower1 = bgFlower;
+const flower2 = bgFlower;
+const flower3 = bgFlower;
+const flower4 = bgFlower;
 
 type Bloom = {
   src: string;
